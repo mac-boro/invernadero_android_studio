@@ -6,18 +6,18 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.invernadero.data.Reading
 
 @Composable
 fun HomeScreen(uid: String, onLogout: () -> Unit) {
-    val vm: GreenhouseViewModel = viewModel(factory = object : ViewModelProvider.Factory {
-        @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>) = GreenhouseViewModel(uid) as T
-    })
+    val appContext = LocalContext.current.applicationContext
+    val vm: GreenhouseViewModel = viewModel(
+        key = uid,
+        factory = GreenhouseViewModel.factory(uid, appContext),
+    )
     val d by vm.data.collectAsState()
 
     var tempTh by remember(d.config.tempThreshold) { mutableFloatStateOf(d.config.tempThreshold.toFloat()) }
@@ -33,8 +33,8 @@ fun HomeScreen(uid: String, onLogout: () -> Unit) {
         SensorCard("Suelo", d.soil)
 
         // Alertas (valores críticos de ejemplo; mejor definirlos en el firmware)
-        if (d.air.temp > 40) AlertCard("Temperatura crítica: ${d.air.temp} °C")
-        if (d.soil.hum < 15) AlertCard("Humedad del suelo crítica: ${d.soil.hum} %")
+        d.air.temp?.takeIf { it > 40 }?.let { AlertCard("Temperatura crítica: $it °C") }
+        d.soil.hum?.takeIf { it < 15 }?.let { AlertCard("Humedad del suelo crítica: $it %") }
 
         ActuatorRow("Extractor", d.fan.state, d.fan.manual,
             onToggle = { vm.setManual("fan", it) }, onAuto = { vm.setAuto("fan") })
@@ -56,8 +56,8 @@ private fun SensorCard(title: String, r: Reading) {
     Card(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
         Column(Modifier.padding(16.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
-            Text("Temperatura: ${r.temp} °C")
-            Text("Humedad: ${r.hum} %")
+            Text("Temperatura: ${r.temp ?: "--"} °C")
+            Text("Humedad: ${r.hum ?: "--"} %")
         }
     }
 }

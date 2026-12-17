@@ -1,13 +1,14 @@
 {
   "project_info": {
-    "project_number": "791101846211",
-    "project_id": "invernadero-a2933",
-    "storage_bucket": "invernadero-a2933.firebasestorage.app"
+    "project_number": "91705831930",
+    "firebase_url": "https://invernadero-a63f5-default-rtdb.firebaseio.com",
+    "project_id": "invernadero-a63f5",
+    "storage_bucket": "invernadero-a63f5.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:791101846211:android:a7f4baee98c0467521e876",
+        "mobilesdk_app_id": "1:91705831930:android:bcce80de35338d94dbf443",
         "android_client_info": {
           "package_name": "com.example.invernadero"
         }
@@ -15,7 +16,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCP4qRjO4GRHN0fL5gTB5ytekSJQGfmp1s"
+          "current_key": "AIzaSyAmGxABp4hUo0TBUu2ZZNWQyPzOhwqc9Lg"
         }
       ],
       "services": {
